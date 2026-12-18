@@ -17,7 +17,7 @@ func (t *Temperature) setUrlValues() string {
 
 func (t *Temperature) decode(param string, v string) error {
 
-	if v == "--" {
+	if v == "--" || v == "-" {
 	   v = "-1"
 	} 
 
