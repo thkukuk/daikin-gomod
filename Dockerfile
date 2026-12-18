@@ -14,6 +14,7 @@ LABEL org.opencontainers.image.created=$BUILDTIME
 LABEL org.opencontainers.image.version=$VERSION
 
 COPY --from=build-stage /daikin-gomod/bin/daikin-ac-exporter /usr/local/bin
+COPY --from=build-stage /daikin-gomod/bin/daikin-ac-influxdb /usr/local/bin
 COPY entrypoint.sh /
 
 ENTRYPOINT ["/entrypoint.sh"]
