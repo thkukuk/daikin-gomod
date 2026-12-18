@@ -1,7 +1,7 @@
 package daikin
 
 import (
-        "strings"
+	"strings"
 )
 
 // Version is the human-readable firmware version of the Daikin unit.
@@ -20,8 +20,7 @@ func (v *Version) setUrlValues() string {
 
 func (v *Version) decode(param string, s string) error {
 	// Replace "_" with "."
-        str := strings.Replace(s, "_", ".", -1)
+	str := strings.Replace(s, "_", ".", -1)
 	*v = Version{value: str, param: param}
 	return nil
 }
-

@@ -1,9 +1,9 @@
 package daikin
 
 import (
-        "fmt"
+	"fmt"
 	"math"
-        "strconv"
+	"strconv"
 )
 
 // Fan is the fan speed of the Daikin unit.
@@ -67,4 +67,3 @@ func (f *Fan) Float64() float64 {
 	}
 
 }
-

@@ -1,7 +1,6 @@
 package daikin
 
-import (
-)
+import ()
 
 // String is a generic class for string values
 type String struct {
@@ -21,4 +20,3 @@ func (s *String) decode(param string, str string) error {
 	*s = String{value: str, param: param}
 	return nil
 }
-

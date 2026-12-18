@@ -1,7 +1,7 @@
 package daikin
 
 import (
-        "net/url"
+	"net/url"
 )
 
 // Name is the human-readable name of the Daikin unit.
@@ -26,4 +26,3 @@ func (n *Name) decode(param string, s string) error {
 	*n = Name{value: v, param: param}
 	return nil
 }
-

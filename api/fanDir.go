@@ -1,8 +1,8 @@
 package daikin
 
 import (
-        "fmt"
-        "strconv"
+	"fmt"
+	"strconv"
 )
 
 // FanDir is the louvre swing setting of the Daikin unit.
@@ -51,4 +51,3 @@ func (f *FanDir) String() string {
 func (f *FanDir) Float64() float64 {
 	return float64(*f)
 }
-

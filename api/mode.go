@@ -1,8 +1,8 @@
 package daikin
 
 import (
-        "fmt"
-        "strconv"
+	"fmt"
+	"strconv"
 )
 
 // Mode is the operating mode of the Daikin unit.
@@ -58,4 +58,3 @@ func (m *Mode) String() string {
 func (m *Mode) Float64() float64 {
 	return float64(*m)
 }
-

@@ -1,14 +1,14 @@
 package daikin
 
 import (
-        "fmt"
-        "strconv"
+	"fmt"
+	"strconv"
 )
 
 // Humidity
 type Humidity struct {
-        value int32
-        param string
+	value int32
+	param string
 }
 
 func (h *Humidity) setUrlValues() string {
@@ -28,10 +28,10 @@ func (h *Humidity) decode(param string, v string) error {
 }
 
 func (h *Humidity) String() string {
-        if h.value == -1 {
-                return "N/A"
-        }
-        return strconv.Itoa(int(h.value))
+	if h.value == -1 {
+		return "N/A"
+	}
+	return strconv.Itoa(int(h.value))
 }
 
 func (h *Humidity) Float64() float64 {

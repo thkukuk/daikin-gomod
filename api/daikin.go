@@ -104,7 +104,6 @@ func (b *BasicInfo) String() string {
 		b.Name.String(), b.Type.String(), b.Version.String(), b.Revision.String())
 }
 
-
 // SensorInfo represents current sensor values.
 type SensorInfo struct {
 	// HomeTemperature is the home (interior) temperature.
@@ -158,7 +157,7 @@ type ControlInfo struct {
 }
 
 func (c *ControlInfo) urlValues() string {
-	values := c.Power.setUrlValues();
+	values := c.Power.setUrlValues()
 	values = values + "&" + c.Mode.setUrlValues()
 	values = values + "&" + c.Fan.setUrlValues()
 	values = values + "&" + c.FanDir.setUrlValues()
@@ -274,7 +273,6 @@ func (c *PowerInfo) String() string {
 		c.DayCool.String(), c.DayHeat.String())
 }
 
-
 func (d *Daikin) parseResponse(resp *http.Response) (map[string]string, error) {
 	defer resp.Body.Close()
 	body, err := ioutil.ReadAll(resp.Body)
@@ -316,7 +314,7 @@ func (d *Daikin) GetBasicInfo() error {
 // Set configures the current setting to the unit.
 func (d *Daikin) SetControlInfo() error {
 	url := fmt.Sprintf("http://%s%s?%s", d.Address,
-                           uriSetControlInfo, d.ControlInfo.urlValues())
+		uriSetControlInfo, d.ControlInfo.urlValues())
 	resp, err := http.Get(url)
 	if err != nil {
 		return err

@@ -46,4 +46,3 @@ func (p *Power) String() string {
 func (p *Power) Float64() float64 {
 	return float64(*p)
 }
-
