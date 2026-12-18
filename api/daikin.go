@@ -7,6 +7,7 @@ import (
 	"encoding/csv"
 	"fmt"
 	"io/ioutil"
+	"math"
 	"net/http"
 	"strconv"
 	"strings"
@@ -199,10 +200,44 @@ func (c *ControlInfo) String() string {
 		c.Power.String(), c.Mode.String(), c.Temperature.String(), c.Humidity.String(), c.Fan.String(), c.FanDir.String())
 }
 
-// PowerInfo represents power usage over the current day
+// PowerInfo represents power usage over the current and previous day
 type PowerInfo struct {
+	// Total consumption of the current day
 	DayHeat KWattHours
 	DayCool KWattHours
+	// Hourly consumption in kWh, index 0 is 00:00-01:00
+	CurrDayHeatHourly [24]float64
+	CurrDayCoolHourly [24]float64
+	PrevDayHeatHourly [24]float64
+	PrevDayCoolHourly [24]float64
+}
+
+// parseHourlyPower parses "0/1/0/.../0" (24 values in 0.1 kWh) into kWh
+func parseHourlyPower(k string, v string) ([24]float64, error) {
+	var hourly [24]float64
+
+	elems := strings.Split(v, "/")
+	if len(elems) != 24 {
+		return hourly, fmt.Errorf("expected 24 elements in %s, got %d", k, len(elems))
+	}
+	for i := 0; i < 24; i++ {
+		n, err := strconv.Atoi(elems[i])
+		if err != nil {
+			return hourly, fmt.Errorf("error parsing %s[%d]=%s: %v", k, i, elems[i], err)
+		}
+		// data is 0.1 kWh
+		hourly[i] = float64(n) / 10.0
+	}
+	return hourly, nil
+}
+
+func sumHourly(hourly [24]float64) float64 {
+	var total float64
+	for _, h := range hourly {
+		total += h
+	}
+	// values have a resolution of 0.1 kWh, avoid float rounding artifacts
+	return math.Round(total*10) / 10
 }
 
 // ret=OK,curr_day_heat=0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0,prev_1day_heat=0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0,curr_day_cool=0/1/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0,prev_1day_cool=0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0/0
@@ -211,26 +246,17 @@ func (w *PowerInfo) populate(values map[string]string) error {
 		var err error
 		switch k {
 		case "curr_day_heat":
+			if w.CurrDayHeatHourly, err = parseHourlyPower(k, v); err == nil {
+				w.DayHeat = KWattHours{value: sumHourly(w.CurrDayHeatHourly), param: k}
+			}
 		case "curr_day_cool":
-			elems := strings.Split(v, "/")
-			if len(elems) != 24 {
-				return fmt.Errorf("expected 24 elements in day power data, got %d", len(elems))
+			if w.CurrDayCoolHourly, err = parseHourlyPower(k, v); err == nil {
+				w.DayCool = KWattHours{value: sumHourly(w.CurrDayCoolHourly), param: k}
 			}
-			var total int64;
-			for i := 0; i < 24; i++ {
-				n, err := strconv.Atoi(elems[i]);
-				if err != nil {
-					return fmt.Errorf("error parsing day power data[i]=%s: %v", i, elems[i], err)
-				}
-				total = total + int64(n);
-			}
-			// data is 0.1 kWh
-			kWh := float64(total) / 10.0;
-			if k == "curr_day_heat" {
-				w.DayHeat.decode(k, strconv.FormatFloat(kWh, 'f', 1, 64))
-			} else {
-				w.DayCool.decode(k, strconv.FormatFloat(kWh, 'f', 1, 64))
-			}
+		case "prev_1day_heat":
+			w.PrevDayHeatHourly, err = parseHourlyPower(k, v)
+		case "prev_1day_cool":
+			w.PrevDayCoolHourly, err = parseHourlyPower(k, v)
 		case "ret":
 			if v != returnOk {
 				err = fmt.Errorf("device returned error ret=%s", v)
