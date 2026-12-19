@@ -105,7 +105,7 @@ interval: 60s
 influxdb:
   server: http://localhost:8086
   organization: my-org
-  database: daikin
+  database: daikin-ac
   # better provide the token via INFLUXDB_TOKEN environment variable
   token: <token>
 ```
@@ -128,7 +128,7 @@ Every point has the tags `target` (address of the AC) and `name` (name of the AC
 Example Flux query for the daily consumption:
 
 ```flux
-from(bucket: "daikin")
+from(bucket: "daikin-ac")
   |> range(start: -30d)
   |> filter(fn: (r) => r._measurement == "daikin_ac_energy")
   |> aggregateWindow(every: 1d, fn: sum, timeSrc: "_start", location: {zone: "Europe/Berlin", offset: 0s})
@@ -138,7 +138,7 @@ from(bucket: "daikin")
 
 [grafana/daikin-ac-influxdb.json](grafana/daikin-ac-influxdb.json) is a Grafana dashboard for the data written by `daikin-ac-influxdb`. Import it via *Dashboards → New → Import*. It needs an InfluxDB data source using the *Flux* query language.
 
-The dashboard variables at the top select the data source, the bucket (default `daikin`), the device and the timezone used to split the daily consumption (default `Europe/Berlin`).
+The dashboard variables at the top select the data source, the bucket (default `daikin-ac`), the device and the timezone used to split the daily consumption (default `Europe/Berlin`).
 
 The dashboard shows:
 * Current state: power, mode, fan rate and direction, today's consumption, inside/outside/target temperature and humidity

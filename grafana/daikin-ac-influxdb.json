@@ -39,10 +39,10 @@
         "name": "bucket",
         "label": "Bucket",
         "type": "textbox",
-        "query": "daikin",
+        "query": "daikin-ac",
         "current": {
-          "text": "daikin",
-          "value": "daikin"
+          "text": "daikin-ac",
+          "value": "daikin-ac"
         },
         "hide": 0,
         "options": []
@@ -598,7 +598,7 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "h": 5,
+        "h": 4,
         "w": 6,
         "x": 0,
         "y": 5
@@ -610,7 +610,7 @@
             "uid": "${datasource}"
           },
           "refId": "A",
-          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"htemp\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Inside\"})"
+          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"htemp\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Inside\"})"
         }
       ],
       "fieldConfig": {
@@ -643,7 +643,7 @@
           "values": false
         },
         "colorMode": "none",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -660,7 +660,7 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "h": 5,
+        "h": 4,
         "w": 6,
         "x": 6,
         "y": 5
@@ -672,7 +672,7 @@
             "uid": "${datasource}"
           },
           "refId": "A",
-          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"otemp\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Outside\"})"
+          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"otemp\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Outside\"})"
         }
       ],
       "fieldConfig": {
@@ -705,7 +705,7 @@
           "values": false
         },
         "colorMode": "none",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -723,7 +723,7 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "h": 5,
+        "h": 4,
         "w": 6,
         "x": 12,
         "y": 5
@@ -735,7 +735,7 @@
             "uid": "${datasource}"
           },
           "refId": "A",
-          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"stemp\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Target\"})"
+          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"stemp\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Target\"})"
         }
       ],
       "fieldConfig": {
@@ -768,7 +768,7 @@
           "values": false
         },
         "colorMode": "none",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -785,7 +785,7 @@
         "uid": "${datasource}"
       },
       "gridPos": {
-        "h": 5,
+        "h": 4,
         "w": 6,
         "x": 18,
         "y": 5
@@ -797,7 +797,7 @@
             "uid": "${datasource}"
           },
           "refId": "A",
-          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"hhum\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Inside humidity\"})"
+          "query": "from(bucket: \"${bucket}\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"daikin_ac\" and r.target == \"${target}\")\n  |> filter(fn: (r) => r._field == \"hhum\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])\n  |> rename(columns: {_value: \"Inside humidity\"})"
         }
       ],
       "fieldConfig": {
@@ -830,7 +830,7 @@
           "values": false
         },
         "colorMode": "none",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "auto",
         "justifyMode": "auto",
         "orientation": "auto",
@@ -848,7 +848,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 10
+        "y": 9
       },
       "panels": []
     },
@@ -864,7 +864,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 11
+        "y": 10
       },
       "targets": [
         {
@@ -1021,7 +1021,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 20
+        "y": 19
       },
       "targets": [
         {
@@ -1156,7 +1156,7 @@
         "h": 8,
         "w": 16,
         "x": 8,
-        "y": 20
+        "y": 19
       },
       "targets": [
         {
@@ -1411,7 +1411,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 28
+        "y": 27
       },
       "panels": []
     },
@@ -1427,7 +1427,7 @@
         "h": 9,
         "w": 12,
         "x": 0,
-        "y": 29
+        "y": 28
       },
       "targets": [
         {
@@ -1484,7 +1484,8 @@
               }
             ]
           },
-          "decimals": 1
+          "decimals": 1,
+          "max": 50
         },
         "overrides": [
           {
@@ -1544,7 +1545,7 @@
         "h": 9,
         "w": 12,
         "x": 12,
-        "y": 29
+        "y": 28
       },
       "targets": [
         {
@@ -1601,7 +1602,8 @@
               }
             ]
           },
-          "decimals": 1
+          "decimals": 1,
+          "max": 50
         },
         "overrides": [
           {
@@ -1663,7 +1665,7 @@
         "h": 4,
         "w": 6,
         "x": 0,
-        "y": 38
+        "y": 37
       },
       "targets": [
         {
@@ -1725,7 +1727,7 @@
         "h": 4,
         "w": 6,
         "x": 6,
-        "y": 38
+        "y": 37
       },
       "targets": [
         {
@@ -1787,7 +1789,7 @@
         "h": 4,
         "w": 12,
         "x": 12,
-        "y": 38
+        "y": 37
       },
       "targets": [
         {
